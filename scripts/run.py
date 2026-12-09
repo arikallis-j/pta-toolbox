@@ -18,13 +18,22 @@ def main(exp: str = 'test', nside: int = 20, flat: bool = False, proj: str = 'ri
     a_lm_est = pta.mat2vec(A_lm, lmax)
     print(np.max(np.abs(a_lm - a_lm_est)))
 
-    a_lm = pta.generate_flm(lmax, key=42, lmin=2)
+    theta, phi = np.pi/2, 0
+    # a_lm = pta.generate_flm(lmax, key=42, lmin=2)
+    p2Ylm = pta.generate_ylm(theta, phi, lmax, spin=+2)
+    m2Ylm = pta.generate_ylm(theta, phi, lmax, spin=-2)
+    a_lm_L = p2Ylm
+    a_lm_R = m2Ylm
+    a_lm_P = p2Ylm + m2Ylm
+    a_lm_C = 1/(1j) *(p2Ylm - m2Ylm)
+    a_lm = a_lm_L
+    
     nl = pta.generate_nl(lmax)
     ell = pta.generate_ell(lmax)
     p_lm = nl * a_lm
     a_lm_est = np.where(ell > 1, p_lm/nl, 0.0)
 
-    map_pix = pta.harm2pix(p_lm, lmax)
+    map_pix = pta.harm2pix(a_lm, lmax, spin=2)
     
     if flat:
         fig, axis = plt.subplots(2, figsize=(10, 10))
@@ -44,7 +53,7 @@ def main(exp: str = 'test', nside: int = 20, flat: bool = False, proj: str = 'ri
         pta.plot_colorbar_healpix(sky_real, fig, axis[0], orientation='vertical', shrink=0.9, aspect=20, pad=0.05)
         pta.plot_colorbar_healpix(sky_imag, fig, axis[1], orientation='vertical', shrink=0.9, aspect=20, pad=0.05)
 
-    fig.suptitle("Gradient Potential $\Psi^G$")
+    fig.suptitle("Potential $\Psi$")
     fig.tight_layout()
     plt.show()
 

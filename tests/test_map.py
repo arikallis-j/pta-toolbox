@@ -44,7 +44,7 @@ def main(exp: str = 'test-map', nside: int = 20, flat: bool = False, proj: str =
         pta.plot_colorbar_healpix(sky_real, fig, axis[0], orientation='vertical', shrink=0.9, aspect=20, pad=0.05)
         pta.plot_colorbar_healpix(sky_imag, fig, axis[1], orientation='vertical', shrink=0.9, aspect=20, pad=0.05)
 
-    fig.suptitle("Gradient Potential $\Psi^G$")
+    fig.suptitle("Potential $\Psi$")
     fig.tight_layout()
     
     plt.show()
