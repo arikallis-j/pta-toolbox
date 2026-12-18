@@ -3,7 +3,7 @@ import numpy as np
 import ptatoolbox as pta
 import typer
 
-def main(    
+def check_cat(    
     exp: str = 'test',
     name: str = 'psrcat',
     flat: bool = False,
@@ -40,4 +40,4 @@ def main(
     return None
 
 if __name__ == '__main__':
-    typer.run(main)
+    typer.run(check_cat)

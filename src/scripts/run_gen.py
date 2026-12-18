@@ -4,7 +4,7 @@ import healpy as hp
 import ptatoolbox as pta
 import typer
 
-def main(exp: str = 'test', nside: int = 20, flat: bool = False, proj: str = 'ri'):
+def run_gen(exp: str = 'test', nside: int = 20, flat: bool = False, proj: str = 'ri') -> None:
     dm = pta.utils.DataManager()
     sim_path = dm.make_dir(path=dm.raw, name=exp)
     res_path = dm.make_dir(path=dm.processed, name=exp)
@@ -60,4 +60,4 @@ def main(exp: str = 'test', nside: int = 20, flat: bool = False, proj: str = 'ri
     return None
 
 if __name__ == '__main__':
-    typer.run(main)
+    typer.run(run_gen)
